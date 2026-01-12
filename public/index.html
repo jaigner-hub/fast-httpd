@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastServer - Ultra-Fast Static Web Server</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">FastServer</div>
+        <ul class="nav-links">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/features.html">Features</a></li>
+            <li><a href="/docs.html">Docs</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>The Fastest Static Web Server</h1>
+            <p class="tagline">Sub-millisecond latency. 95k+ requests per second. Zero filesystem I/O.</p>
+            <div class="hero-buttons">
+                <a href="/docs.html" class="btn btn-primary">Get Started</a>
+                <a href="/features.html" class="btn btn-secondary">Learn More</a>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-number">&lt;1ms</span>
+                <span class="stat-label">p99 Latency</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">95k+</span>
+                <span class="stat-label">Requests/sec</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">80%</span>
+                <span class="stat-label">Faster than Nginx</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">100k+</span>
+                <span class="stat-label">Concurrent Connections</span>
+            </div>
+        </section>
+
+        <section class="features-preview">
+            <h2>Why FastServer?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>In-Memory Caching</h3>
+                    <p>Entire website loaded into RAM. No disk I/O during requests.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Pre-Compression</h3>
+                    <p>Assets compressed at startup. Zero compression overhead.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>HTTP/2 Ready</h3>
+                    <p>Full HTTP/2 support with multiplexing and server push.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Built-in Metrics</h3>
+                    <p>Prometheus-compatible metrics for monitoring.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 FastServer. Built for speed.</p>
+    </footer>
+</body>
+</html>

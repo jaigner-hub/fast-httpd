@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - FastServer</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">FastServer</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/features.html">Features</a></li>
+            <li><a href="/docs.html" class="active">Docs</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">Documentation</h1>
+
+        <div class="docs-container">
+            <aside class="docs-sidebar">
+                <h3>Contents</h3>
+                <ul>
+                    <li><a href="#quickstart">Quick Start</a></li>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#configuration">Configuration</a></li>
+                    <li><a href="#cli">CLI Options</a></li>
+                    <li><a href="#metrics">Metrics</a></li>
+                    <li><a href="#deployment">Deployment</a></li>
+                </ul>
+            </aside>
+
+            <div class="docs-content">
+                <h2 id="quickstart">Quick Start</h2>
+                <p>Get FastServer running in under a minute:</p>
+                <pre><code># Download the binary
+curl -LO https://github.com/fastserver/releases/latest/fastserver
+
+# Make it executable
+chmod +x fastserver
+
+# Run it
+./fastserver -root ./public -port 8080</code></pre>
+                <p>Your static files in <code>./public</code> are now being served at blazing speed on port 8080.</p>
+
+                <h2 id="installation">Installation</h2>
+                <p><strong>From binary (recommended):</strong></p>
+                <pre><code># Linux/macOS
+curl -LO https://github.com/fastserver/releases/latest/fastserver-linux-amd64
+mv fastserver-linux-amd64 /usr/local/bin/fastserver
+chmod +x /usr/local/bin/fastserver</code></pre>
+
+                <p><strong>From source:</strong></p>
+                <pre><code>git clone https://github.com/fastserver/fastserver
+cd fastserver
+go build -o fastserver main.go</code></pre>
+
+                <p><strong>Docker:</strong></p>
+                <pre><code>docker run -v ./public:/public -p 8080:8080 fastserver/fastserver</code></pre>
+
+                <h2 id="configuration">Configuration</h2>
+                <p>FastServer uses a TOML configuration file. Create <code>config.toml</code>:</p>
+                <pre><code>[server]
+listen = ":8080"
+listen_tls = ":8443"
+http2 = true
+
+[cache]
+enabled = true
+max_size = "512MB"
+preload = true
+
+[compression]
+gzip = true
+gzip_level = 6
+
+[metrics]
+enabled = true
+port = 9090</code></pre>
+
+                <h2 id="cli">CLI Options</h2>
+                <p>Command-line flags override config file settings:</p>
+                <pre><code>./fastserver                              # Use defaults
+./fastserver -root ./public               # Custom root directory
+./fastserver -port 9000                   # Custom port
+./fastserver -config custom.toml          # Custom config file
+./fastserver -precompress ./public        # Pre-compress files only</code></pre>
+
+                <h2 id="metrics">Metrics</h2>
+                <p>Prometheus metrics are available at <code>:9090/metrics</code> by default:</p>
+                <pre><code># HELP fastserver_requests_total Total HTTP requests
+# TYPE fastserver_requests_total counter
+fastserver_requests_total 1234567
+
+# HELP fastserver_latency_seconds Request latency
+# TYPE fastserver_latency_seconds histogram
+fastserver_latency_seconds_bucket{le="0.001"} 1200000
+fastserver_latency_seconds_bucket{le="0.005"} 1234000
+
+# HELP fastserver_cache_hits_total Cache hits
+# TYPE fastserver_cache_hits_total counter
+fastserver_cache_hits_total 1230000</code></pre>
+
+                <h2 id="deployment">Deployment</h2>
+                <p><strong>Systemd service:</strong></p>
+                <pre><code>[Unit]
+Description=FastServer
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/fastserver -root /var/www/html
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+                <p><strong>Kubernetes:</strong></p>
+                <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastserver
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fastserver
+  template:
+    metadata:
+      labels:
+        app: fastserver
+    spec:
+      containers:
+      - name: fastserver
+        image: fastserver/fastserver:latest
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - name: static-content
+          mountPath: /public</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 FastServer. Built for speed.</p>
+    </footer>
+</body>
+</html>

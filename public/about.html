@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - FastServer</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">FastServer</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about.html" class="active">About</a></li>
+            <li><a href="/features.html">Features</a></li>
+            <li><a href="/docs.html">Docs</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">About FastServer</h1>
+
+        <div class="about-content">
+            <p>FastServer is an ultra-fast in-memory HTTP server designed for serving static content at unprecedented speeds. Built with Go, it eliminates filesystem I/O bottlenecks by loading your entire website into RAM at startup.</p>
+
+            <h2>Why We Built It</h2>
+            <p>Traditional web servers like Nginx and Apache are excellent general-purpose solutions, but they're designed to handle dynamic content and complex configurations. For purely static websites, this flexibility comes at a cost: filesystem I/O, compression overhead, and unnecessary feature bloat.</p>
+            <p>FastServer takes a different approach. By focusing exclusively on static content and pre-computing everything at startup, we achieve latencies that were previously impossible.</p>
+
+            <h2>The Philosophy</h2>
+            <p><strong>Speed is the metric.</strong> Every design decision is evaluated against its impact on latency. We measure with benchmarks, not guesses.</p>
+            <p><strong>Simplicity over features.</strong> We support gzip (not brotli). No plugins. No dynamic content. Single-instance deployment. This focus enables our performance.</p>
+            <p><strong>Production-ready defaults.</strong> TLS 1.3 by default. Security headers included. Metrics export built-in. You shouldn't need to configure security.</p>
+
+            <h2>Performance Numbers</h2>
+            <p>In our benchmarks against Nginx serving the same static content:</p>
+            <ul style="margin: 1rem 0 1rem 2rem;">
+                <li>Latency p99: &lt;1ms (vs 2-5ms for Nginx)</li>
+                <li>Throughput: 95k+ req/sec (vs 50-80k for Nginx)</li>
+                <li>Memory efficiency: Configurable cache size</li>
+                <li>Cold start: &lt;100ms</li>
+            </ul>
+
+            <h2>Use Cases</h2>
+            <p>FastServer excels at:</p>
+            <ul style="margin: 1rem 0 1rem 2rem;">
+                <li>High-traffic static sites (news, docs, marketing)</li>
+                <li>SPA hosting (React, Vue, Next.js)</li>
+                <li>API documentation (Swagger UI, OpenAPI)</li>
+                <li>CDN origin servers</li>
+                <li>Edge servers with fast cold-start requirements</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 FastServer. Built for speed.</p>
+    </footer>
+</body>
+</html>

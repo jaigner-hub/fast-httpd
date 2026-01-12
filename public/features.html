@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - FastServer</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">FastServer</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/features.html" class="active">Features</a></li>
+            <li><a href="/docs.html">Docs</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">Features</h1>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>In-Memory File Caching</h3>
+                <p>Your entire website is loaded into RAM at startup. Every request is served directly from memory with O(1) lookup time. No filesystem I/O means consistent, predictable latency.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Pre-Compression</h3>
+                <p>Assets are gzipped at startup and stored alongside originals. When a client accepts gzip, we serve the pre-compressed version instantly. Zero runtime compression overhead.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>HTTP/2 Support</h3>
+                <p>Full HTTP/2 implementation with multiplexing for parallel requests over a single connection. Server push support for critical assets. Automatic protocol negotiation.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>TLS 1.3</h3>
+                <p>Modern TLS with optimized cipher suites. Session resumption for fast reconnects. Zero-RTT support where available. Security without sacrificing speed.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Intelligent Caching Headers</h3>
+                <p>Hash-based ETags generated at startup. Instant 304 Not Modified responses. Sensible Cache-Control defaults. Security headers (CSP, HSTS, X-Frame-Options) included.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Asset Versioning</h3>
+                <p>Support for hash-based filenames (app.abc123.js). Instant cache invalidation on deploys. Optional manifest.json generation for build tool integration.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Built-in Metrics</h3>
+                <p>Real-time stats: requests/sec, latency percentiles (p50, p95, p99), cache hit ratio, memory usage. Prometheus-compatible endpoint at /metrics.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Simple Configuration</h3>
+                <p>TOML-based config file or CLI flags. Sensible defaults mean zero config to get started. Override only what you need.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Single Binary</h3>
+                <p>Zero external dependencies. No runtime requirements. Just copy the binary and run. Perfect for containers and edge deployments.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Graceful Shutdown</h3>
+                <p>Clean shutdown on SIGTERM/SIGINT. In-flight requests complete before exit. Perfect for rolling deployments and orchestrators.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>LRU Eviction</h3>
+                <p>Configurable maximum cache size. Least-recently-used files evicted when cache is full. Optional lazy loading for very large sites.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Zero Allocations</h3>
+                <p>Object pooling and pre-allocated buffers mean zero memory allocations in the hot path. Consistent latency under load.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 FastServer. Built for speed.</p>
+    </footer>
+</body>
+</html>

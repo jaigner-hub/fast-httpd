@@ -1,0 +1,29 @@
+# Binaries
+fastserver
+main
+*.exe
+
+# Logs
+logs/
+*.log
+
+# Temporary/session files
+.call_count
+.circuit_breaker_history
+.circuit_breaker_state
+.exit_signals
+.last_reset
+.ralph_session
+.ralph_session_history
+.response_analysis
+progress.json
+status.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
