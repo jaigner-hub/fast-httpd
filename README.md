@@ -15,7 +15,7 @@ Benchmarked on Linux with wrk (12 threads, 30 second duration):
 | 1,000 | **677,000 req/s** | 408,000 req/s | +66% faster |
 
 ### Latency (p99)
-
+h
 | Connections | FastServer | nginx |
 |-------------|------------|-------|
 | 100 | 4.24ms | 3.70ms |
@@ -37,7 +37,7 @@ Benchmarked on Linux with wrk (12 threads, 30 second duration):
 ### From Source
 
 ```bash
-git clone https://github.com/yourusername/fast-httpd
+git clone https://github.com/jaigner-hub/fast-httpd
 cd fast-httpd
 go build -o fastserver main.go
 ```
